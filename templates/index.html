@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Emotion Analytics</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body { background-color:#0f172a; color:white; font-family:sans-serif;}
+#video-container img { transform: scaleX(-1); border-radius:10px; }
+.button { background-color:#6366f1; padding:10px 20px; border-radius:8px; cursor:pointer; }
+</style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen gap-6">
+<h1 class="text-4xl text-indigo-400 font-bold">Student Emotional Analytics</h1>
+
+<div id="video-container" class="relative w-3/4 max-w-2xl">
+    <img src="{{ url_for('video') }}" alt="Live feed" class="w-full h-auto"/>
+</div>
+
+<div class="flex gap-6 mt-4">
+    <div class="bg-slate-800 p-4 rounded-lg">
+        Emotion: <span id="emotion-label">N/A</span><br>
+        Score: <span id="emotion-score">N/A</span>
+    </div>
+    <div class="bg-slate-800 p-4 rounded-lg">
+        Attention: <span id="attention-score">100</span>
+    </div>
+</div>
+
+<a href="{{ url_for('end_session') }}" class="button mt-4">End Session</a>
+
+<script>
+async function updateData() {
+    const res = await fetch("/emotion_data");
+    const data = await res.json();
+    document.getElementById("emotion-label").textContent = data.label;
+    document.getElementById("emotion-score").textContent = (data.score*100).toFixed(2) + "%";
+    document.getElementById("attention-score").textContent = data.attention;
+}
+setInterval(updateData, 500);
+</script>
+</body>
+</html>

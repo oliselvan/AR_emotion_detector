@@ -1,0 +1,28 @@
+# --------------------
+# Python
+# --------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# --------------------
+# Flask
+# --------------------
+instance/
+.webassets-cache
+
+# --------------------
+# Machine Learning / TensorFlow
+# --------------------
+.ipynb_checkpoints/
+*.h5.backup
+*.ckpt
+*.pb
+*.tflite
